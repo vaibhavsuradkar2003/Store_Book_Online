@@ -1,0 +1,91 @@
+CREATE DATABASE book_system;
+
+USE book_system;
+
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(100),
+    role VARCHAR(10)
+);
+
+CREATE TABLE books (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(200),
+    author VARCHAR(100),
+    category VARCHAR(100),
+    description TEXT
+);
+
+CREATE TABLE book_requests (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    title VARCHAR(200),
+    author VARCHAR(100),
+    description TEXT,
+    status VARCHAR(20) DEFAULT 'Pending'
+);
+
+CREATE TABLE messages (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    sender_id INT,
+    receiver_id INT,
+    message TEXT,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (name, email, password, role)
+VALUES ('Admin', 'admin@gmail.com', 'admin123', 'admin');
+
+INSERT INTO books (title, author, category, description) VALUES
+('Data Structures in Java', 'Robert Lafore', 'Programming', 'Fundamentals of data structures using Java'),
+('Operating System Concepts', 'Abraham Silberschatz', 'OS', 'Core concepts of operating systems'),
+('Database System Concepts', 'Henry Korth', 'Database', 'Introduction to DBMS systems'),
+('Computer Networks', 'Andrew Tanenbaum', 'Networking', 'Networking fundamentals and protocols'),
+('Java Programming', 'Herbert Schildt', 'Programming', 'Complete Java programming guide'),
+('Software Engineering', 'Ian Sommerville', 'SE', 'Software development lifecycle and models'),
+('Artificial Intelligence', 'Stuart Russell', 'AI', 'Modern AI concepts and techniques'),
+('Machine Learning', 'Tom Mitchell', 'AI', 'Machine learning fundamentals'),
+('Python Programming', 'Mark Lutz', 'Programming', 'Learn Python programming'),
+('Web Technologies', 'Jeffrey Jackson', 'Web', 'HTML, CSS, JS and web basics'),
+('Cloud Computing', 'Rajkumar Buyya', 'Cloud', 'Cloud architecture and services'),
+('Big Data Analytics', 'Seema Acharya', 'Data Science', 'Big data tools and techniques'),
+('Cyber Security Basics', 'Charles P. Pfleeger', 'Security', 'Security fundamentals'),
+('Compiler Design', 'Alfred Aho', 'Compiler', 'Compiler design principles'),
+('Unix and Shell Programming', 'Behrouz Forouzan', 'OS', 'Unix commands and scripting'),
+('Discrete Mathematics', 'Kenneth Rosen', 'Math', 'Mathematical foundations'),
+('Digital Logic Design', 'Morris Mano', 'Hardware', 'Logic circuits and design'),
+('Computer Organization', 'Carl Hamacher', 'Hardware', 'Computer architecture basics'),
+('Advanced Java', 'Ramesh Fadatare', 'Programming', 'Enterprise Java concepts'),
+('Spring Framework', 'Craig Walls', 'Programming', 'Spring framework guide'),
+('Android Development', 'Bill Phillips', 'Mobile', 'Build Android apps'),
+('Data Mining', 'Pang-Ning Tan', 'Data Science', 'Data mining concepts'),
+('Deep Learning', 'Ian Goodfellow', 'AI', 'Deep learning fundamentals'),
+('Natural Language Processing', 'Daniel Jurafsky', 'AI', 'NLP techniques'),
+('Information Security', 'Mark Stamp', 'Security', 'Security principles'),
+('Software Testing', 'Ron Patton', 'SE', 'Testing techniques'),
+('Agile Development', 'Robert Martin', 'SE', 'Agile methodologies'),
+('Design Patterns', 'Erich Gamma', 'SE', 'Reusable design patterns'),
+('Microservices Architecture', 'Sam Newman', 'Architecture', 'Microservices concepts'),
+('REST API Design', 'Leonard Richardson', 'Web', 'RESTful API design'),
+('Node.js Guide', 'Ryan Dahl', 'Web', 'Server-side JavaScript'),
+('React.js Essentials', 'Jordan Walke', 'Web', 'Frontend development with React'),
+('Vue.js Basics', 'Evan You', 'Web', 'Vue framework guide'),
+('Angular Development', 'Misko Hevery', 'Web', 'Angular framework basics'),
+('Full Stack Development', 'David Flanagan', 'Web', 'End-to-end web development'),
+('Data Science Handbook', 'Jake VanderPlas', 'Data Science', 'Data science techniques'),
+('Statistics for Data Science', 'James D. Miller', 'Math', 'Statistical methods'),
+('Linear Algebra', 'Gilbert Strang', 'Math', 'Matrix and algebra concepts'),
+('Probability Theory', 'Sheldon Ross', 'Math', 'Probability basics'),
+('Computer Graphics', 'Donald Hearn', 'Graphics', 'Graphics fundamentals'),
+('Game Development', 'Jesse Schell', 'Graphics', 'Game design concepts'),
+('Blockchain Basics', 'Daniel Drescher', 'Blockchain', 'Blockchain fundamentals'),
+('Cryptography', 'William Stallings', 'Security', 'Encryption techniques'),
+('Ethical Hacking', 'Kevin Mitnick', 'Security', 'Hacking and defense'),
+('Internet of Things', 'Arshdeep Bahga', 'IoT', 'IoT systems and applications'),
+('Embedded Systems', 'Frank Vahid', 'Hardware', 'Embedded programming'),
+('Parallel Computing', 'Ananth Grama', 'Computing', 'Parallel processing'),
+('Quantum Computing', 'Michael Nielsen', 'Computing', 'Quantum algorithms'),
+('Human Computer Interaction', 'Alan Dix', 'UI/UX', 'User interface design'),
+('Project Management', 'Harold Kerzner', 'Management', 'Project planning and execution');
